@@ -4,6 +4,8 @@ A free, open-source web tool that lets Florida homeowners generate a permit-read
 
 The tool uses the Florida Building Code's **simplified method** [(FBC Residential Code Table R301.2(2))](https://up.codes/viewer/florida/fl-residential-code-2023/chapter/3/building-planning#R301.2) which the code already allows you to use directly. You don't need to be an engineer to read a code table. You just need a clean, accurate way to fill out the lookup, check your products against the required pressures, and produce a worksheet your building department can accept.
 
+The tables and citations are from the 2023 Florida Building Code, 8th Edition. Permit applications submitted on or after December 31, 2026 fall under the 9th Edition: confirm the cutoff with your building department.
+
 The calculator is table-backed. The HTML embeds the published ASD pressure rows used by this worksheet: Table R301.2(2) wall Zones 4 and 5, Table R301.2(3) height/exposure adjustment coefficients, and Table R301.2(4) nominal garage-door loads. It does not generate pressure values from ASCE equations.
 
 That's what this tool does. Nothing more, nothing less.
@@ -50,9 +52,9 @@ If you need a sealed letter for any project outside the simplified scope: **[Oas
 
 1. **Open the tool** in any modern browser. Phone, tablet, laptop — works on all of them.
 2. **Confirm eligibility** (Step 1). One checkbox. Honest answer required.
-3. **Enter project info** (Step 2): your address, your name, your county. Look up your wind speed using [ASCE Hazard Tool](https://ascehazardtool.org) (official) or [windcalculations.com](https://windcalculations.com) (free, also works). Enter your exposure, mean roof height, and longest wall dimension.
-4. **List each window or door** (Step 3): size, location (Zone 4 interior or Zone 5 corner), the Florida Product Approval # of the product you plan to install, and its tested design pressure.
-5. **Print the worksheet** (Step 4). Sign it. Submit it with your permit application along with your Florida Product Approval documents and your owner-builder affidavit.
+3. **Enter project info** (Step 2): your address, your name, your county. Look up your wind speed using [ASCE Hazard Tool](https://ascehazardtool.org) (official) or [windcalculations.com](https://windcalculations.com) (free, also works). Enter your exposure and mean roof height.
+4. **List each window or door** (Step 3): size, location (Zone 4 interior, or Zone 5 within 4 ft of a building corner), the Florida Product Approval # of the product you plan to install, and its tested design pressure, with the + and - signs as the approval shows them.
+5. **Print the worksheet** (Step 4) once every opening passes. Sign it. Submit it with your permit application along with your Florida Product Approval documents and your owner-builder affidavit.
 
 The whole process takes about 15 minutes if you have your product info handy.
 
@@ -64,9 +66,9 @@ Everything a typical Florida residential building department asks for in a windo
 
 - **Project information** — address, owner, county, date
 - **Building wind design data** — wind speed, exposure, height, risk category, enclosure, zone 5 width, reporting basis
-- **Opening schedule with pressure check** — one row per window or door, showing required pressure vs. your product's tested DP, the exact FBC table row/column used, and a clear PASS / FAIL flag
-- **Method used** — checkbox confirming you're using the FBC R301.2(2) simplified-method path (the default homeowner path)
-- **Owner-builder certification statement** — pre-filled with your info, ready to sign
+- **Opening schedule with pressure check** — one row per window or door, showing required pressure vs. your product's tested DP, the exact FBC table row/column used, and a clear PASS / FAIL / NEEDS REVIEW flag
+- **Method used** — checkbox confirming you're using the FBC R301.2(2) simplified-method path (the default homeowner path). Printed only when every opening passes
+- **Owner-builder certification statement** — pre-filled with your info, ready to sign. Printed only when every opening passes; otherwise the sheet says it is not ready to submit
 - **Code references** — every code section cited so a reviewer can verify
 
 ---
@@ -95,7 +97,7 @@ By using this tool you agree:
 - This software is provided **as-is**, with **no warranty of any kind**, express or implied
 - The tool's authors and Oasis Engineering LLC are **not your engineers** and have not been retained by you for any engineering service
 - Using this tool does **not** create an engineer-client relationship
-- **You** are responsible for verifying every input is correct (wind speed, exposure, roof height, wall dimensions, opening sizes, product DPs, FL approval numbers)
+- **You** are responsible for verifying every input is correct (wind speed, exposure, roof height, zone of each opening, opening sizes, product DPs, FL approval numbers)
 - **You** are responsible for verifying your local building department accepts this worksheet format
 - **You** are responsible for installing the products in accordance with the manufacturer's published installation instructions
 - **You** are responsible for the consequences of any decision you make based on the output
@@ -158,6 +160,10 @@ We're planning a series of plain-English articles on Florida residential window 
 - **Mobile friendly.** Designed to work on phones, since you might be at the home depot looking up product approvals on your phone
 - **Computation.** Wind pressures are looked up from embedded FBC Residential Code table rows, not generated from ASCE formulas. Wall openings use Table R301.2(2) wall Zones 4 and 5, then multiply by the Table R301.2(3) height/exposure coefficient. Garage doors use Table R301.2(4), then the same Table R301.2(3) adjustment. All output is ASD basis.
 - **No pressure interpolation.** If the entered wind speed or mean roof height falls between published columns/rows, the tool uses the next higher published table column/row. For wall effective wind area, it uses the lower published EWA row, which is the conservative table option identified in the code footnote. The worksheet prints the actual lookup row/column used.
+- **Design pressure entry.** A rating is read only when the whole entry is one + value and one - value, in either order (`+45/-55`, `-55/+45`), or one ± value (`±50`). "DP" in front, with a space or colon after it, and "psf" after are allowed. Anything else, such as `45/55`, `DP50`, `TBD`, or an entry that contains a product number, is marked NEEDS REVIEW and is not checked. The signs typed decide the direction.
+- **Pass rule.** An opening passes only when its rating meets both the positive and the negative required pressure. The summary is green only when every opening passes. Opening sizes must be greater than zero.
+- **Zone 5 width.** 4 ft for every building, per the note to FBC Residential Figure R301.2(7). v1.0 computed a width from the longest wall and the roof height, which could be less or more than 4 ft.
+- **Tests.** `node --test` from the repository root runs the page's own script. No dependencies. The rating logic is one block shared with the [wind load letter generator](https://github.com/oasiseng/wind-load-letter-generator); change both together.
 - **Embedded table limits.** Wall opening lookup is limited to Table R301.2(2) wall Zones 4 and 5, EWA rows 10/20/50/100 sf, and wind-speed columns through 180 mph. Garage-door lookup is limited to the published 9 ft x 7 ft and 16 ft x 7 ft rows in Table R301.2(4).
 - **Open source.** Released under the MIT License. Fork it, modify it, host your own copy. If you find a bug or have a suggestion, open an issue
 

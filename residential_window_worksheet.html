@@ -416,10 +416,13 @@ footer.foot a{color:var(--green);}
 
 /* Print styles */
 @media print{
-  body{background:#fff;}
-  header.brand,.progress,.btn-row,.no-print,footer.foot,.step:not(#step-output){display:none !important;}
+  body{
+    background:#fff;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  header.brand,.progress,.btn-row,.no-print,footer.foot,.step:not(#step-4){display:none !important;}
   .step{border:none;padding:0;margin:0;}
-  #step-output{display:block !important;}
   .worksheet{
     border:none;
     box-shadow:none;
@@ -428,8 +431,6 @@ footer.foot a{color:var(--green);}
   }
   .container{max-width:none;padding:0.4in;}
   @page{size:letter;margin:0.5in;}
-  -webkit-print-color-adjust:exact;
-  print-color-adjust:exact;
 }
 </style>
 </head>
@@ -453,6 +454,7 @@ footer.foot a{color:var(--green);}
   <section class="step active" id="step-1">
     <h2>Step 1: Is this tool right for your project?</h2>
     <p class="lede">This worksheet uses the Florida Building Code <strong>simplified method</strong> (FBC Residential Code Table R301.2(2)) for determining wind pressures on window and door openings. It works only for a specific kind of project.</p>
+    <p class="lede">Based on the 2023 Florida Building Code, 8th Edition. Permit applications submitted on or after December 31, 2026 fall under the 9th Edition: confirm the cutoff with your building department.</p>
 
     <h3>Your project must meet ALL of these criteria:</h3>
     <ul class="crit-list">
@@ -558,15 +560,9 @@ footer.foot a{color:var(--green);}
       <p><strong>Exposure D</strong> (within 600 ft of open ocean) is NOT supported by this tool. If your home is directly coastal, you need a PE.</p>
     </details>
 
-    <div class="field">
-      <label>Longest exterior wall dimension (ft)</label>
-      <input type="number" id="f-wall" min="10" max="200" step="1" placeholder="e.g. 50">
-      <span class="hint">The longest single straight wall of your home. Used to compute the Zone 5 corner width.</span>
-    </div>
-
-    <div id="zone5-info" class="callout callout-info" style="display:none;">
-      <strong>Your Zone 5 corner width: <span id="zone5-width">—</span> feet</strong>
-      Any window or door located within <span id="zone5-width-2">—</span> feet of a building corner is in Zone 5 (corner — higher wind pressures). Everything farther from corners is in Zone 4 (interior).
+    <div class="callout callout-info">
+      <strong>Zone 5 corner width: 4 feet</strong>
+      Any window or door located within 4 feet of a building corner is in Zone 5 (corner — higher wind pressures). Everything farther from corners is in Zone 4 (interior). The 4 feet is fixed for every building by the note to FBC Residential Figure R301.2(7).
     </div>
 
     <div class="btn-row">
@@ -584,7 +580,7 @@ footer.foot a{color:var(--green);}
     <ul style="font-size:0.88rem;">
       <li>Width and height of each opening (rough opening size, in inches)</li>
       <li>The <strong>Florida Product Approval number</strong> (FL#) for the window/door you plan to install — look it up at <a href="https://www.floridabuilding.org/pr/pr_app_srch.aspx" target="_blank" rel="noopener">floridabuilding.org</a></li>
-      <li>The <strong>tested design pressure (DP)</strong> from the product approval — looks like "+45/-50 psf"</li>
+      <li>The <strong>tested design pressure (DP)</strong> from the product approval — looks like "+45/-50 psf" or "±50 psf". Type the + and - signs as the approval shows them</li>
     </ul>
 
     <details class="help">
@@ -595,7 +591,7 @@ footer.foot a{color:var(--green);}
     <details class="help">
       <summary>What's the difference between Zone 4 and Zone 5?</summary>
       <p><strong>Zone 4 = interior wall.</strong> Windows and doors in the middle portion of any wall.</p>
-      <p><strong>Zone 5 = corner.</strong> Windows and doors within the "corner width" of a building corner. Wind pressures (especially negative/suction) are higher here because wind accelerates around corners.</p>
+      <p><strong>Zone 5 = corner.</strong> Windows and doors within 4 feet of a building corner. Wind pressures (especially negative/suction) are higher here because wind accelerates around corners.</p>
       <svg class="diag" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
         <rect x="40" y="40" width="320" height="140" fill="none" stroke="#1a5c4c" stroke-width="2"/>
         <rect x="40" y="40" width="40" height="140" fill="#fdf3ee" opacity="0.7"/>
@@ -603,11 +599,11 @@ footer.foot a{color:var(--green);}
         <text x="60" y="115" text-anchor="middle" font-size="11" font-weight="700" fill="#a8431f">Z5</text>
         <text x="340" y="115" text-anchor="middle" font-size="11" font-weight="700" fill="#a8431f">Z5</text>
         <text x="200" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="#1a5c4c">Zone 4 (interior wall)</text>
-        <text x="200" y="200" text-anchor="middle" font-size="10" fill="#5a5a5a">← Wall length (longest side) →</text>
+        <text x="200" y="200" text-anchor="middle" font-size="10" fill="#5a5a5a">← Wall length →</text>
         <line x1="80" y1="40" x2="80" y2="180" stroke="#a8431f" stroke-dasharray="3,3"/>
         <line x1="320" y1="40" x2="320" y2="180" stroke="#a8431f" stroke-dasharray="3,3"/>
-        <text x="60" y="33" text-anchor="middle" font-size="9" fill="#a8431f">'a' ft</text>
-        <text x="340" y="33" text-anchor="middle" font-size="9" fill="#a8431f">'a' ft</text>
+        <text x="60" y="33" text-anchor="middle" font-size="9" fill="#a8431f">4 ft</text>
+        <text x="340" y="33" text-anchor="middle" font-size="9" fill="#a8431f">4 ft</text>
       </svg>
     </details>
 
@@ -625,7 +621,7 @@ footer.foot a{color:var(--green);}
 
   <!-- ================== STEP 4: WORKSHEET OUTPUT ================== -->
   <section class="step" id="step-4">
-    <h2>Step 4: Your Worksheet</h2>
+    <h2 class="no-print">Step 4: Your Worksheet</h2>
     <p class="lede no-print">Review the worksheet below. If everything looks correct, print it (or save as PDF) and submit it with your permit application along with the supporting documents listed at the bottom.</p>
 
     <div class="btn-row no-print">
@@ -672,7 +668,7 @@ footer.foot a{color:var(--green);}
   <p><strong>This is a free tool. Not engineering certification. Not legal advice.</strong></p>
   <p>This worksheet provides a Florida Building Code Table R301.2(2) simplified-method lookup for residential window replacement permit submittals. It is intended for use by property owners under the Florida owner-builder exemption (FS 489.103(7)). It does not constitute engineering services, an engineer-client relationship, or a substitute for a licensed Florida Professional Engineer where one is required by code or jurisdiction.</p>
   <p>Building departments may require additional documentation or have local amendments not reflected in this tool. Always verify requirements with your local building department before submitting.</p>
-  <p>Maintained by <a href="https://oasisengineering.com" target="_blank" rel="noopener">Oasis Engineering LLC</a> — Florida licensed structural and wind engineering firm. Open source under the MIT License. v1.0 · 2026</p>
+  <p>Maintained by <a href="https://oasisengineering.com" target="_blank" rel="noopener">Oasis Engineering LLC</a> — Florida licensed structural and wind engineering firm. Open source under the MIT License. v1.1 · 2026</p>
 </footer>
 
 <script>
@@ -682,8 +678,7 @@ footer.foot a{color:var(--green);}
 const state = {
   step: 1,
   address: '', owner: '', county: '',
-  vult: null, height: null, exposure: '', wallLen: null,
-  zone5Width: null,
+  vult: null, height: null, exposure: '',
   openings: []
 };
 
@@ -904,28 +899,69 @@ function computeRequiredPressures(V, h, exp, opening, ewa){
   return computeWallRequiredPressures(V, h, exp, ewa, opening.zone);
 }
 
-// Zone 5 width 'a' per ASCE 7-22 (low-rise C&C)
-// a = min(10% of least horizontal dim, 0.4h), not less than 3 ft or 4% of LHD
-function zone5Width(wallLen, h){
-  const a1 = 0.10 * wallLen;
-  const a2 = 0.40 * h;
-  const aMin = Math.max(3, 0.04 * wallLen);
-  return Math.max(Math.min(a1, a2), aMin);
-}
+// Zone 5 width: the note to FBC Residential Figure R301.2(7) fixes a = 4 ft for every building.
+// (The ASCE 7 expression for 'a' belongs to the equation method, which this tool does not use.)
+const ZONE5_WIDTH_FT = 4;
 
 // =====================================================================
-// DP string parser
+// Rating (DP) parser and pass/fail check
 // =====================================================================
-function parseDp(s){
-  if(!s) return null;
-  const nums = String(s).match(/[+-]?\d+(?:\.\d+)?/g);
-  if(!nums || nums.length<2) return null;
-  return { pos: Math.abs(parseFloat(nums[0])), neg: -Math.abs(parseFloat(nums[1])) };
-}
+// >>> SHARED RATING LOGIC (keep identical) >>>
+// This block is byte-identical in residential_window_worksheet.html (fl-window-worksheet) and
+// wind_letter_generator.html (wind-load-letter-generator). Change both together: the tests in
+// each repository check its hash.
+const ASD_LRFD_FACTOR = 0.6;   // ASD = 0.6 × strength (LRFD)
+const RATING_HELP = 'Enter one + value and one - value, such as +45/-55, or one ± value, such as ±50, with no product numbers or other text.';
 
-function fmtDp(pos, neg){
-  return `+${pos.toFixed(1)} / ${neg.toFixed(1)}`;
+// Reads a design pressure rating. The WHOLE entry must be one + value and one - value in either
+// order, or one ± (or +/-) value; "DP" in front and "psf" after are allowed. Anything else is null.
+// The sign typed decides the direction; the position never does.
+function parseRating(s){
+  const t = String(s==null ? '' : s).trim().replace(/[\u2010-\u2013\u2212]/g, '-');   // typographic minus signs
+  const one = t.match(/^(?:dp[:\s]\s*)?(?:±|\+\s*\/\s*-)\s*(\d{1,3}(?:\.\d+)?)\s*(?:psf)?$/i);
+  if(one) return ratingPair(one[1], one[1]);
+  const two = t.match(/^(?:dp[:\s]\s*)?([+-])\s*(\d{1,3}(?:\.\d+)?)\s*(?:psf)?(?:\s*[\/,;]\s*([+-])\s*|\s+([+-]))(\d{1,3}(?:\.\d+)?)\s*(?:psf)?$/i);
+  if(!two) return null;
+  const firstSign = two[1], secondSign = two[3] || two[4];
+  if(firstSign === secondSign) return null;
+  return firstSign === '+' ? ratingPair(two[2], two[5]) : ratingPair(two[5], two[2]);
 }
+function ratingPair(pos, neg){
+  const p = parseFloat(pos), n = parseFloat(neg);
+  return (p > 0 && n > 0) ? {pos:p, neg:-n} : null;
+}
+function convertRating(r, from, to){
+  if(!['ASD','LRFD'].includes(from) || !['ASD','LRFD'].includes(to)) return null;
+  if(from === to) return {pos:r.pos, neg:r.neg};
+  return to === 'ASD'
+    ? {pos:r.pos*ASD_LRFD_FACTOR, neg:r.neg*ASD_LRFD_FACTOR}
+    : {pos:r.pos/ASD_LRFD_FACTOR, neg:r.neg/ASD_LRFD_FACTOR};
+}
+// One product against one requirement. reqPos > 0 and reqNeg < 0, on reportBasis.
+function checkRating(raw, listedBasis, reportBasis, reqPos, reqNeg){
+  const listed = parseRating(raw);
+  if(!listed) return {status:'NEEDS REVIEW', reason:RATING_HELP, listed:null, rated:null};
+  const rated = convertRating(listed, listedBasis, reportBasis);
+  if(!rated) return {status:'NEEDS REVIEW', reason:'The rating basis is not ASD or LRFD.', listed, rated:null};
+  if(!(Number.isFinite(reqPos) && Number.isFinite(reqNeg) && reqPos > 0 && reqNeg < 0)){
+    return {status:'NEEDS REVIEW', reason:'The required pressures are not valid.', listed, rated};
+  }
+  // 1e-9 psf absorbs binary rounding when the rating equals the requirement
+  const meets = rated.pos + 1e-9 >= reqPos && Math.abs(rated.neg) + 1e-9 >= Math.abs(reqNeg);
+  return {status: meets ? 'PASS' : 'FAIL', reason:'', listed, rated};
+}
+// PASS only when there is at least one row and every row is PASS.
+function overallStatus(statuses){
+  if(statuses.some(s=>s === 'FAIL')) return 'FAIL';
+  return statuses.length > 0 && statuses.every(s=>s === 'PASS') ? 'PASS' : 'NEEDS REVIEW';
+}
+// Prints "+a / -b". Ratings round down and requirements round up, so neither ever looks better than it is.
+function fmtPair(pos, neg, places, roundUp){
+  const k = Math.pow(10, places);
+  const f = x=>((roundUp ? Math.ceil(Math.abs(x)*k - 1e-6) : Math.floor(Math.abs(x)*k + 1e-6))/k).toFixed(places).replace(/(\.\d+?)0+$/, '$1');
+  return `+${f(pos)} / -${f(neg)}`;
+}
+// <<< SHARED RATING LOGIC <<<
 
 // =====================================================================
 // DOM helpers
@@ -939,6 +975,8 @@ function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').
 function goStep(n){
   ['step-1','step-2','step-3','step-4','step-oos'].forEach(id=>$(id).classList.remove('active'));
   $(`step-${n}`).classList.add('active');
+  // Leaving the worksheet removes it, so an edited project can never show or print an old result
+  if(n !== 4) $('worksheet-output').innerHTML = '';
   state.step = n;
   // Update progress bar
   if(typeof n === 'number'){
@@ -977,33 +1015,21 @@ FL_COUNTIES.forEach(c=>{
   countySel.appendChild(opt);
 });
 
+// Shows the out-of-scope screen and returns true when the county is in the HVHZ
+function blockHvhz(countyName){
+  const c = FL_COUNTIES.find(c=>c.n === countyName);
+  if(!c || !c.hvhz) return false;
+  showOOS(`${c.n} County is in the High-Velocity Hurricane Zone (HVHZ). HVHZ projects require Miami-Dade NOA products and PE-sealed installation engineering. The simplified-method worksheet is not accepted here.`);
+  return true;
+}
+
 $('f-county').addEventListener('change', e=>{
   const c = FL_COUNTIES.find(c=>c.n === e.target.value);
   if(!c) return;
-  if(c.hvhz){
-    showOOS(`${c.n} County is in the High-Velocity Hurricane Zone (HVHZ). HVHZ projects require Miami-Dade NOA products and PE-sealed installation engineering. The simplified-method worksheet is not accepted here.`);
-    return;
-  }
+  if(blockHvhz(c.n)) return;
   // Pre-fill wind speed hint
   $('vult-hint').innerHTML = `Typical for ${c.n} County: <strong>${c.v} mph</strong>. <em>Always verify the exact value for your address using the ASCE Hazard Tool.</em>`;
 });
-
-$('f-wall').addEventListener('input', updateZone5Display);
-$('f-height').addEventListener('input', updateZone5Display);
-
-function updateZone5Display(){
-  const w = parseFloat($('f-wall').value);
-  const h = parseFloat($('f-height').value);
-  if(!w || !h || w < 10 || h < 5){
-    $('zone5-info').style.display = 'none';
-    return;
-  }
-  const a = zone5Width(w, h);
-  state.zone5Width = a;
-  $('zone5-width').textContent  = a.toFixed(1);
-  $('zone5-width-2').textContent = a.toFixed(1);
-  $('zone5-info').style.display = 'block';
-}
 
 $('btn-step2-back').addEventListener('click', ()=>goStep(1));
 $('btn-step2-next').addEventListener('click', ()=>{
@@ -1014,13 +1040,13 @@ $('btn-step2-next').addEventListener('click', ()=>{
   state.vult     = parseFloat($('f-vult').value);
   state.height   = parseFloat($('f-height').value);
   state.exposure = $('f-exposure').value;
-  state.wallLen  = parseFloat($('f-wall').value);
 
   // Validation
   if(!state.address || !state.owner || !state.county){
     alert('Please complete address, owner name, and county.');
     return;
   }
+  if(blockHvhz(state.county)) return;
   if(!state.vult || state.vult < 90 || state.vult > 200){
     alert('Please enter a valid wind speed between 90 and 200 mph (look it up at ascehazardtool.org).');
     return;
@@ -1037,11 +1063,6 @@ $('btn-step2-next').addEventListener('click', ()=>{
     alert('Please select an exposure category (B or C).');
     return;
   }
-  if(!state.wallLen || state.wallLen < 10){
-    alert('Please enter the longest exterior wall dimension (minimum 10 feet).');
-    return;
-  }
-  state.zone5Width = zone5Width(state.wallLen, state.height);
 
   // Initialize one opening if empty
   if(state.openings.length === 0) addOpening();
@@ -1113,8 +1134,8 @@ function renderOpenings(){
       <div class="field">
         <label>Zone (corner or interior?)</label>
         <select data-oid="${o.id}" data-prop="zone">
-          <option value="4" ${o.zone==='4'?'selected':''}>Zone 4 — Interior wall (not within ${state.zone5Width?state.zone5Width.toFixed(1):'a'} ft of a corner)</option>
-          <option value="5" ${o.zone==='5'?'selected':''}>Zone 5 — Corner (within ${state.zone5Width?state.zone5Width.toFixed(1):'a'} ft of a building corner)</option>
+          <option value="4" ${o.zone==='4'?'selected':''}>Zone 4 — Interior wall (not within ${ZONE5_WIDTH_FT} ft of a corner)</option>
+          <option value="5" ${o.zone==='5'?'selected':''}>Zone 5 — Corner (within ${ZONE5_WIDTH_FT} ft of a building corner)</option>
         </select>
       </div>
       <div class="field">
@@ -1136,7 +1157,7 @@ function renderOpenings(){
       </div>
       <div class="field">
         <label>Tested Design Pressure (DP) from product approval</label>
-        <input type="text" data-oid="${o.id}" data-prop="dp" value="${esc(o.dp)}" placeholder="e.g. +45/-55 psf">
+        <input type="text" data-oid="${o.id}" data-prop="dp" value="${esc(o.dp)}" placeholder="e.g. +45/-55 psf or ±50 psf">
         <span class="hint">EWA for this opening: ${ewa_sf.toFixed(1)} sf</span>
       </div>
     `;
@@ -1184,6 +1205,10 @@ $('btn-step3-next').addEventListener('click', ()=>{
       alert(`Opening #${state.openings.indexOf(o)+1} is missing required information. Please complete all fields.`);
       return;
     }
+    if(!(Number.isFinite(o.w_in) && Number.isFinite(o.h_in) && o.w_in > 0 && o.h_in > 0)){
+      alert(`Opening #${state.openings.indexOf(o)+1} needs a width and a height greater than 0 inches.`);
+      return;
+    }
   }
   try{
     renderWorksheet();
@@ -1206,26 +1231,8 @@ function renderWorksheet(){
     const req_pos = p.pos;
     const req_neg = p.neg;
 
-    // Parse manufacturer DP
-    const parsedDp = parseDp(o.dp);
-    let listed_pos = null, listed_neg = null;
-    if(parsedDp){
-      if(o.dpBasis === 'LRFD'){
-        // Convert LRFD-listed DP to ASD for comparison
-        listed_pos = parsedDp.pos * 0.6;
-        listed_neg = parsedDp.neg * 0.6;
-      } else {
-        listed_pos = parsedDp.pos;
-        listed_neg = parsedDp.neg;
-      }
-    }
-
-    let status = 'unknown';
-    if(listed_pos !== null){
-      const posPass = listed_pos >= req_pos;
-      const negPass = Math.abs(listed_neg) >= Math.abs(req_neg);
-      status = (posPass && negPass) ? 'pass' : 'fail';
-    }
+    // Check the manufacturer DP (converted to ASD if listed as LRFD): PASS, FAIL or NEEDS REVIEW
+    const chk = checkRating(o.dp, o.dpBasis, 'ASD', req_pos, req_neg);
 
     return {
       idx: idx+1, room: o.room, type: o.type,
@@ -1233,25 +1240,26 @@ function renderWorksheet(){
       zone: o.zone,
       mfr: o.mfr, fl: o.fl,
       dpRaw: o.dp, dpBasis: o.dpBasis,
-      listed_pos, listed_neg,
+      rated: chk.rated, reason: chk.reason,
       req_pos, req_neg,
       lookupSource: p.source,
       basePos: p.basePos,
       baseNeg: p.baseNeg,
-      status
+      status: chk.status
     };
   });
 
   // Build table HTML
   const tableRows = rows.map(r=>{
-    const badge = r.status === 'pass'
+    const badge = r.status === 'PASS'
       ? `<span class="badge badge-pass">Pass</span>`
-      : r.status === 'fail'
+      : r.status === 'FAIL'
       ? `<span class="badge badge-fail">Fail</span>`
-      : `<span class="badge badge-warn">Check</span>`;
-    const listedStr = (r.listed_pos !== null)
-      ? `+${r.listed_pos.toFixed(1)} / ${r.listed_neg.toFixed(1)}${r.dpBasis==='LRFD'?' *':''}`
-      : esc(r.dpRaw);
+      : `<span class="badge badge-warn">Needs review</span>`;
+    // Both pressures are printed to the precision that was compared
+    const listedStr = r.status === 'NEEDS REVIEW'
+      ? `${esc(r.dpRaw)}<span class="lookup-note">As entered, not verified. ${esc(r.reason)}</span>`
+      : `${fmtPair(r.rated.pos, r.rated.neg, 3, false)}${r.dpBasis==='LRFD'?' *':''}`;
     return `<tr>
       <td>${r.idx}</td>
       <td>${esc(r.room)}</td>
@@ -1259,7 +1267,7 @@ function renderWorksheet(){
       <td>${r.w_in}×${r.h_in}</td>
       <td>${r.ewa_sf.toFixed(1)}</td>
       <td>${r.type === 'garage' ? 'N/A' : 'Z' + r.zone}</td>
-      <td>+${r.req_pos.toFixed(1)} / ${r.req_neg.toFixed(1)}
+      <td>${fmtPair(r.req_pos, r.req_neg, 3, true)}
         <span class="lookup-note">Base +${r.basePos.toFixed(1)} / ${r.baseNeg.toFixed(1)}; ${esc(r.lookupSource)}</span>
       </td>
       <td>${listedStr}</td>
@@ -1268,54 +1276,21 @@ function renderWorksheet(){
     </tr>`;
   }).join('');
 
-  const failCount = rows.filter(r=>r.status === 'fail').length;
-  const failBanner = failCount > 0
-    ? `<div class="callout callout-danger no-print"><strong>⚠ ${failCount} opening(s) FAIL the wind pressure check.</strong>The listed design pressure is lower than the required design pressure. You must either select different products or contact a PE.</div>`
-    : `<div class="callout callout-ok no-print"><strong>✓ All openings PASS the wind pressure check.</strong>The selected products meet or exceed the required pressures per FBC R301.2(2) for this project.</div>`;
+  const overall = overallStatus(rows.map(r=>r.status));
+  const failCount = rows.filter(r=>r.status === 'FAIL').length;
+  const reviewCount = rows.filter(r=>r.status === 'NEEDS REVIEW').length;
+  // The FAIL and NEEDS REVIEW banners print with the worksheet
+  const banner = overall === 'PASS'
+    ? `<div class="callout callout-ok no-print"><strong>✓ All openings PASS the wind pressure check.</strong>The selected products meet or exceed the required pressures per FBC R301.2(2) for this project.</div>`
+    : (failCount > 0
+        ? `<div class="callout callout-danger"><strong>⚠ ${failCount} opening(s) FAIL the wind pressure check.</strong>The listed design pressure is lower than the required design pressure. You must either select different products or contact a PE.</div>`
+        : '')
+      + (reviewCount > 0
+        ? `<div class="callout callout-warn"><strong>⚠ ${reviewCount} opening(s) NEED REVIEW.</strong>The design pressure could not be read, so it was not checked. ${esc(RATING_HELP)}</div>`
+        : '');
 
-  const hasLrfd = rows.some(r=>r.dpBasis === 'LRFD');
-
-  const out = `
-    ${failBanner}
-    <div class="worksheet">
-      <h2>Window / Door Replacement Worksheet</h2>
-      <p style="text-align:center;margin:0 0 1rem;font-size:0.8rem;color:var(--muted);">FBC R301.2(2) Simplified Method · Single-Family Detached Residence · Owner-Builder Permit</p>
-
-      <h3>Project Information</h3>
-      <div class="ws-row"><span class="ws-label">Site address:</span><span>${esc(state.address)}</span></div>
-      <div class="ws-row"><span class="ws-label">Property owner:</span><span>${esc(state.owner)}</span></div>
-      <div class="ws-row"><span class="ws-label">County:</span><span>${esc(state.county)}, Florida</span></div>
-      <div class="ws-row"><span class="ws-label">Date prepared:</span><span>${today}</span></div>
-
-      <h3>Building Wind Design Data</h3>
-      <div class="ws-row"><span class="ws-label">Ultimate design wind speed (V<sub>ult</sub>):</span><span>${state.vult} mph</span></div>
-      <div class="ws-row"><span class="ws-label">Exposure category:</span><span>${state.exposure}</span></div>
-      <div class="ws-row"><span class="ws-label">Mean roof height (h):</span><span>${state.height} ft</span></div>
-      <div class="ws-row"><span class="ws-label">Risk Category:</span><span>II (single-family residential)</span></div>
-      <div class="ws-row"><span class="ws-label">Enclosure classification:</span><span>Enclosed</span></div>
-      <div class="ws-row"><span class="ws-label">Longest wall dimension:</span><span>${state.wallLen} ft</span></div>
-      <div class="ws-row"><span class="ws-label">Zone 5 corner width 'a':</span><span>${state.zone5Width.toFixed(1)} ft</span></div>
-      <div class="ws-row"><span class="ws-label">Pressure reporting basis:</span><span>ASD (allowable stress design, per FBC R301.2(2))</span></div>
-      <div class="ws-row"><span class="ws-label">Lookup method:</span><span>Embedded FBC table rows only; no pressure equations or interpolated pressure values</span></div>
-
-      <h3>Opening Schedule &amp; Pressure Verification</h3>
-      <table>
-        <thead><tr>
-          <th>#</th>
-          <th>Location</th>
-          <th>Type</th>
-          <th>Size (in)</th>
-          <th>EWA (sf)</th>
-          <th>Zone</th>
-          <th>Required DP (psf, ASD)</th>
-          <th>Listed DP (psf)</th>
-          <th>FL Approval #</th>
-          <th>Status</th>
-        </tr></thead>
-        <tbody>${tableRows}</tbody>
-      </table>
-      ${hasLrfd ? `<p style="font-size:0.72rem;color:var(--muted);">* Listed DP converted from LRFD to ASD using ×0.6 factor (FBC §1609.1.5)</p>` : ''}
-
+  // Method 1, the certification and the signature line appear only when every opening passes
+  const methodAndCert = overall === 'PASS' ? `
       <h3>Method Used (check one)</h3>
       <div class="cert-block">
         <p style="margin:0.3rem 0;"><strong>☒ Method 1:</strong> Florida Product Approval design pressures that meet or exceed the required design pressures per FBC Residential Code Table R301.2(2).</p>
@@ -1337,14 +1312,63 @@ function renderWorksheet(){
         <p style="margin-top:1rem;">Signature: <span class="sign-line"></span> Date: <span class="sign-line" style="min-width:120px;"></span></p>
         <p>Printed name: <span class="sign-line"></span></p>
       </div>
+  ` : `
+      <h3>Not Ready to Submit</h3>
+      <div class="cert-block">
+        <p>The method selection, owner-builder certification and signature line are left out because not every opening passes the wind pressure check. Correct the openings marked Fail or Needs review and generate the worksheet again.</p>
+      </div>
+  `;
 
+  const hasLrfd = rows.some(r=>r.rated && r.dpBasis === 'LRFD');
+
+  const out = `
+    ${banner}
+    <div class="worksheet">
+      <h2>Window / Door Replacement Worksheet</h2>
+      <p style="text-align:center;margin:0 0 1rem;font-size:0.8rem;color:var(--muted);">FBC R301.2(2) Simplified Method · Single-Family Detached Residence · Owner-Builder Permit</p>
+
+      <h3>Project Information</h3>
+      <div class="ws-row"><span class="ws-label">Site address:</span><span>${esc(state.address)}</span></div>
+      <div class="ws-row"><span class="ws-label">Property owner:</span><span>${esc(state.owner)}</span></div>
+      <div class="ws-row"><span class="ws-label">County:</span><span>${esc(state.county)}, Florida</span></div>
+      <div class="ws-row"><span class="ws-label">Date prepared:</span><span>${today}</span></div>
+
+      <h3>Building Wind Design Data</h3>
+      <div class="ws-row"><span class="ws-label">Ultimate design wind speed (V<sub>ult</sub>):</span><span>${state.vult} mph</span></div>
+      <div class="ws-row"><span class="ws-label">Exposure category:</span><span>${state.exposure}</span></div>
+      <div class="ws-row"><span class="ws-label">Mean roof height (h):</span><span>${state.height} ft</span></div>
+      <div class="ws-row"><span class="ws-label">Risk Category:</span><span>II (single-family residential)</span></div>
+      <div class="ws-row"><span class="ws-label">Enclosure classification:</span><span>Enclosed</span></div>
+      <div class="ws-row"><span class="ws-label">Zone 5 corner width 'a':</span><span>${ZONE5_WIDTH_FT} ft (Figure R301.2(7) note)</span></div>
+      <div class="ws-row"><span class="ws-label">Pressure reporting basis:</span><span>ASD (allowable stress design, per FBC R301.2(2))</span></div>
+      <div class="ws-row"><span class="ws-label">Lookup method:</span><span>Embedded FBC table rows only; no pressure equations or interpolated pressure values</span></div>
+
+      <h3>Opening Schedule &amp; Pressure Verification</h3>
+      <table>
+        <thead><tr>
+          <th>#</th>
+          <th>Location</th>
+          <th>Type</th>
+          <th>Size (in)</th>
+          <th>EWA (sf)</th>
+          <th>Zone</th>
+          <th>Required DP (psf, ASD)</th>
+          <th>Listed DP (psf)</th>
+          <th>FL Approval #</th>
+          <th>Status</th>
+        </tr></thead>
+        <tbody>${tableRows}</tbody>
+      </table>
+      ${hasLrfd ? `<p style="font-size:0.72rem;color:var(--muted);">* Listed DP converted from LRFD to ASD using ×0.6 factor (FBC Building §1609.1.3)</p>` : ''}
+
+      ${methodAndCert}
       <div class="code-refs">
         <strong>Code References</strong>
         <ul style="margin:0.3rem 0 0 1rem;padding:0;">
           <li>FBC Residential Code, 8th Edition (2023), Table R301.2(2) — Component and Cladding Design Wind Pressures</li>
           <li>FBC Residential Code, 8th Edition (2023), Table R301.2(3) — Height and Exposure Adjustment Coefficients</li>
           <li>FBC Residential Code, 8th Edition (2023), Figure R301.2(7) — Wall Zone Locations (Zone 4 / Zone 5)</li>
-          <li>FBC Building Code, 8th Edition (2023), §1609.1.5 — ASD Conversion (0.6 factor)</li>
+          <li>FBC Building Code, 8th Edition (2023), §1609.1.3 — ASD Conversion (0.6 factor)</li>
           <li>Florida Statute 553.842 — Product Approval</li>
           <li>Florida Statute 489.103(7) — Owner-Builder Exemption</li>
         </ul>
@@ -1358,7 +1382,7 @@ function renderWorksheet(){
 $('btn-step4-back').addEventListener('click', ()=>goStep(3));
 $('btn-print').addEventListener('click', ()=>window.print());
 $('btn-oos-back').addEventListener('click', ()=>{
-  // Clear the offending field that triggered OOS, send user back
+  // Send the user back to Step 2; Continue checks the county and height again
   goStep(state.step === 'oos' ? 2 : 1);
 });
 
